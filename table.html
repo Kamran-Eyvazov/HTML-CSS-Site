@@ -1,0 +1,55 @@
+<div class="toolbar">
+  <input id="q" class="search" type="text" placeholder="Axtarış..." oninput="filterRows()">
+  <div>
+    <a class="btn secondary" href="index.html">Ana səhifə</a>
+    <a class="btn" href="login.html">Giriş</a>
+    <a class="btn success" href="register.html">Qeydiyyat</a>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Ad Soyad</th><th>E-poçt</th><th>Röl</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td><td>Kamran Eyvazov</td><td>kamran@example.com</td><td>Tələbə</td>
+      <td><span class="badge ok">Aktiv</span></td>
+    </tr>
+    <tr>
+      <td>2</td><td>Rəşid Dursunov</td><td>resid@example.com</td><td>Tələbə</td>
+      <td><span class="badge ok">Aktiv</span></td>
+    </tr>
+    <tr>
+      <td>3</td><td>Aynur Məmmədova</td><td>aynur@example.com</td><td>Müəllim</td>
+      <td><span class="badge pending">Gözləmədə</span></td>
+    </tr>
+    
+    <!-- s. -->
+  </tbody>
+</table>
+
+<script>
+function filterRows(){
+  const q = document.getElementById('q').value.toLowerCase();
+  const rows = document.querySelectorAll('tbody tr');
+  rows.forEach(r=>{
+    const txt = r.innerText.toLowerCase();
+    r.style.display = txt.includes(q) ? '' : 'none';
+  });
+}
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    
+</body>
+</html>
